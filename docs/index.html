@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>輔導工作入校諮詢｜臺北市士林區葫蘆國民小學</title>
+<style>
+:root{
+  --ink:#141a2e; --muted:#5b6478; --line:#e4e8f2; --bg:#f7f8fc;
+  --blue:#2f5bff; --violet:#7b3cff; --orange:#ff7a1a; --teal:#12b3a6; --rose:#ff3d6e;
+  --grad:linear-gradient(100deg,var(--blue),var(--violet) 55%,var(--orange));
+  --shadow:0 30px 60px -25px rgba(40,60,140,.28),0 8px 20px -8px rgba(40,60,140,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#dfe4f2;overflow:hidden;
+  font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei","Heiti TC",system-ui,sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--bg);overflow:hidden;opacity:0;pointer-events:none;
+  transition:opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1);transform:translateX(60px) scale(.985)}
+.slide.on{opacity:1;pointer-events:auto;transform:none}
+.slide.prev{transform:translateX(-60px) scale(.985)}
+/* 背景點綴 */
+.slide::before{content:"";position:absolute;width:1400px;height:1400px;right:-520px;top:-620px;border-radius:50%;
+  background:radial-gradient(circle,rgba(123,60,255,.14),rgba(47,91,255,.06) 45%,transparent 70%)}
+.slide::after{content:"";position:absolute;width:1100px;height:1100px;left:-480px;bottom:-640px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,122,26,.13),transparent 65%)}
+.grid-bg{position:absolute;inset:0;background-image:radial-gradient(rgba(47,91,255,.16) 1.6px,transparent 1.6px);
+  background-size:44px 44px;mask-image:linear-gradient(120deg,transparent 30%,#000 75%);-webkit-mask-image:linear-gradient(120deg,transparent 30%,#000 75%)}
+.pad{position:absolute;inset:0;padding:96px 120px 110px;z-index:2;display:flex;flex-direction:column}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{display:inline-flex;align-items:center;gap:12px;font-size:28px;font-weight:700;letter-spacing:.12em;color:var(--violet);
+  padding:10px 26px;border-radius:999px;background:#fff;box-shadow:var(--shadow);align-self:flex-start}
+.tag i{width:12px;height:12px;border-radius:50%;background:var(--grad)}
+h1.huge{font-size:150px;line-height:1.08;font-weight:900;letter-spacing:-.01em}
+h2.title{font-size:84px;font-weight:900;line-height:1.15;margin:26px 0 0}
+h2.title small{display:block;font-size:34px;font-weight:700;color:var(--muted);margin-top:14px;letter-spacing:.06em}
+.foot{position:absolute;left:120px;right:120px;bottom:42px;z-index:3;display:flex;justify-content:space-between;
+  font-size:22px;color:#8a93a8;letter-spacing:.08em}
+.foot b{color:var(--ink)}
+/* 卡片 */
+.cards{display:grid;gap:34px;margin-top:auto}
+.card{flex-shrink:0;background:#fff;border-radius:34px;padding:44px 48px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card h3{font-size:30px;letter-spacing:.14em;font-weight:800;margin-bottom:18px;display:flex;align-items:center;gap:14px}
+.card p,.card li{font-size:38px;line-height:1.55;font-weight:500}
+.card ul{list-style:none}
+.card li{padding-left:44px;position:relative;margin:8px 0}
+.card li::before{content:"";position:absolute;left:4px;top:.58em;width:20px;height:20px;border-radius:6px;background:var(--grad)}
+.now h3{color:var(--rose)}
+.now{border-top:10px solid var(--rose)}
+.want h3{color:var(--blue)}
+.want{border-top:10px solid var(--blue);background:linear-gradient(160deg,#fff 60%,#eef2ff)}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:26px}
+.now .ico{background:var(--rose)} .want .ico{background:var(--blue)}
+/* 大數字 */
+.bignum{font-size:520px;font-weight:900;line-height:.8;letter-spacing:-.04em}
+/* 議題格 */
+.issues{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:auto}
+.issue{background:#fff;border-radius:30px;padding:36px 34px 40px;box-shadow:var(--shadow);min-height:270px;display:flex;flex-direction:column}
+.issue .n{font-size:84px;font-weight:900;line-height:1}
+.issue .k{font-size:24px;letter-spacing:.2em;font-weight:800;margin:14px 0 8px}
+.issue .t{font-size:46px;font-weight:900;line-height:1.2;margin-top:auto}
+.issue.a .k{color:var(--rose)} .issue.b .k{color:var(--blue)}
+.issue.a .n{color:var(--rose)} .issue.b .n{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 流程 */
+.flow{display:flex;align-items:stretch;gap:0;margin-top:40px}
+.step{flex:1;background:#fff;border-radius:28px;box-shadow:var(--shadow);padding:34px 26px;text-align:center;position:relative}
+.step .s{font-size:50px;font-weight:900}
+.step .d{font-size:28px;color:var(--muted);margin-top:12px;font-weight:600}
+.arrow{width:70px;display:grid;place-items:center;font-size:54px;font-weight:900;color:var(--violet)}
+.step .no{font-size:22px;font-weight:800;letter-spacing:.15em;color:var(--violet)}
+/* 生態圈 */
+.eco{position:relative;width:640px;height:640px}
+.eco .ring{position:absolute;border-radius:50%;display:flex;justify-content:center;font-weight:900}
+.eco .ring span{margin-top:26px;font-size:32px;letter-spacing:.08em}
+/* 宣言 */
+.statement{justify-content:center}
+.statement .q{font-size:132px;font-weight:900;line-height:1.18}
+.statement .sub{font-size:42px;color:var(--muted);margin-top:44px;font-weight:600;line-height:1.5}
+.pill{display:inline-block;padding:14px 34px;border-radius:999px;background:#fff;box-shadow:var(--shadow);font-size:36px;font-weight:800;margin:10px 14px 10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:22px;margin-top:30px}
+.chip{background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:26px 34px;font-size:40px;font-weight:800;display:flex;align-items:center;gap:16px}
+.chip b{width:18px;height:18px;border-radius:50%;background:var(--grad)}
+.row{display:flex;gap:40px;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;gap:30px;flex:1}
+.callout{flex-shrink:0;font-size:44px;font-weight:900;line-height:1.35;padding:34px 44px;border-radius:30px;background:#fff;box-shadow:var(--shadow);border-left:14px solid var(--violet)}
+#bar{position:fixed;left:0;bottom:0;height:6px;background:var(--grad);z-index:9;transition:width .4s}
+#hint{position:fixed;right:18px;bottom:14px;font-size:13px;color:#7c86a0;z-index:9;font-family:system-ui}
+.anim>*{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.2,.7,.2,1)}
+.on .anim>*{opacity:1;transform:none}
+.on .anim>*:nth-child(2){transition-delay:.12s}.on .anim>*:nth-child(3){transition-delay:.24s}
+.on .anim>*:nth-child(4){transition-delay:.36s}.on .anim>*:nth-child(5){transition-delay:.48s}
+.on .anim>*:nth-child(6){transition-delay:.6s}.on .anim>*:nth-child(7){transition-delay:.72s}
+.on .anim>*:nth-child(8){transition-delay:.84s}.on .anim>*:nth-child(9){transition-delay:.96s}
+@media print{html,body{overflow:visible;background:#fff}#stage{position:static;transform:none!important}
+  .slide{position:relative;opacity:1;transform:none;page-break-after:always;width:1920px;height:1080px}#bar,#hint{display:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 封面 -->
+<section class="slide">
+  <div class="grid-bg"></div>
+  <div class="pad" style="justify-content:center">
+    <div class="anim">
+      <div class="tag"><i></i>臺北市士林區葫蘆國民小學</div>
+      <h1 class="huge" style="margin-top:44px">輔導工作<br><span class="g">入校諮詢</span></h1>
+      <div style="font-size:48px;font-weight:800;margin-top:40px;color:#39415a">教育現場實務處境</div>
+      <div style="margin-top:70px;display:flex;gap:20px">
+        <span class="pill">報告人｜楊琇絜</span><span class="pill">2026 年</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 宣言：八大議題 -->
+<section class="slide">
+  <div class="pad" style="flex-direction:row;align-items:center;gap:60px">
+    <div class="bignum g anim"><div>8</div></div>
+    <div class="anim">
+      <div class="tag"><i></i>入校訪視</div>
+      <div style="font-size:120px;font-weight:900;line-height:1.15;margin-top:30px">八大核心議題</div>
+      <div style="font-size:120px;font-weight:900;line-height:1.15">一個<span class="g">支持系統</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>輔導工作入校諮詢</span><span><b>葫蘆國小</b></span></div>
+</section>
+
+<!-- 3 八大議題 -->
+<section class="slide">
+  <div class="pad">
+    <div class="tag"><i></i>入校訪視八大議題</div>
+    <h2 class="title">四個<span style="color:var(--rose)">現場處境</span>　四個<span class="g">支持需求</span></h2>
+    <div class="issues anim" style="grid-template-rows:auto auto">
+      <div class="issue a"><div class="n">01</div><div class="k">現場處境</div><div class="t">家庭系統介入</div></div>
+      <div class="issue a"><div class="n">02</div><div class="k">現場處境</div><div class="t">兒童偏差行為支持</div></div>
+      <div class="issue a"><div class="n">03</div><div class="k">現場處境</div><div class="t">拒學與替代學習</div></div>
+      <div class="issue a"><div class="n">04</div><div class="k">現場處境</div><div class="t">專業督導</div></div>
+      <div class="issue b"><div class="n">05</div><div class="k">支持需求</div><div class="t">教師與家長諮商</div></div>
+      <div class="issue b"><div class="n">06</div><div class="k">支持需求</div><div class="t">幼兒園輔導</div></div>
+      <div class="issue b"><div class="n">07</div><div class="k">支持需求</div><div class="t">輔導策略精進</div></div>
+      <div class="issue b"><div class="n">08</div><div class="k">支持需求</div><div class="t">治療取向訓練</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>輔導工作入校諮詢</span><span><b>葫蘆國小</b></span></div>
+</section>
+
+<!-- 4 家庭系統介入 -->
+<section class="slide">
+  <div class="pad">
+    <div class="tag"><i></i>01　現場處境與支持需求</div>
+    <h2 class="title">家庭系統<span class="g">介入</span></h2>
+    <div class="row" style="margin-top:40px">
+      <div class="col anim">
+        <div class="card now"><h3><span class="ico">!</span>學校端目前狀況</h3>
+          <ul><li>家長對輔導、特教或醫療資源認同不一，部分家庭介入不易</li>
+          <li>教師需同時處理學生情緒行為與親師溝通</li></ul></div>
+        <div class="card want"><h3><span class="ico">→</span>期待</h3>
+          <p>協助<b>跨局處與外部資源連結</b>，提供家庭合作與轉介機制，支持學校處理跨系統溝通。</p></div>
+      </div>
+      <div style="display:grid;place-items:center">
+        <div class="eco anim">
+          <div class="ring" style="inset:0;background:rgba(255,122,26,.10);border:3px dashed rgba(255,122,26,.5);color:var(--orange)"><span>外部資源</span></div>
+          <div class="ring" style="inset:64px;background:rgba(123,60,255,.10);color:var(--violet)"><span>專業輔導</span></div>
+          <div class="ring" style="inset:128px;background:rgba(47,91,255,.12);color:var(--blue)"><span>學校教師</span></div>
+          <div class="ring" style="inset:192px;background:rgba(18,179,166,.16);color:var(--teal)"><span>家庭支持</span></div>
+          <div class="ring" style="inset:248px;background:var(--grad);color:#fff;align-items:center"><span style="margin:0;font-size:34px;white-space:nowrap">兒童需求</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>輔導工作入校諮詢</span><span><b>01</b> / 08</span></div>
+</section>
+
+<!-- 5 兒童偏差行為支持 -->
+<section class="slide">
+  <div class="pad">
+    <div class="tag"><i></i>02　現場處境與教育局支援</div>
+    <h2 class="title">兒童偏差行為<span class="g">支持</span></h2>
+    <div class="cards anim" style="grid-template-columns:1fr 1fr;margin:auto 0">
+      <div class="card now"><h3><span class="ico">!</span>學校端目前狀況</h3>
+        <ul><li>學生出現偏差行為或適應問題時，<b>適齡外部資源銜接不足</b></li>
+        <li>現有支持較偏重輔導；行為規範、正向增強與必要支持策略尚需整合</li></ul></div>
+      <div class="card want"><h3><span class="ico">→</span>期待未來</h3>
+        <ul><li>建立<b>國小階段適用</b>的資源網絡，提供行為支持專業諮詢</li>
+        <li>促進跨專業合作，協助學校形成<b>一致支持策略</b></li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>輔導工作入校諮詢</span><span><b>02</b> / 08</span></div>
+</section>
+
+<!-- 6 拒學與替代學習 -->
+<section class="slide">
+  <div class="pad">
+    <div class="tag"><i></i>03　現場處境與教育局支援</div>
+    <h2 class="title">拒學與<span class="g">替代學習</span></h2>
+    <div class="card now anim" style="margin-top:28px"><h3><span class="ico">!</span>學校端目前狀況</h3>
+      <p>替代性學習方案選擇有限；申請經費與尋找講師的<b>行政負擔較重</b>，課程作息彈性不足，<b>難以及時回應</b>個別學生。</p></div>
+    <div class="flow anim" style="margin-top:28px">
+      <div class="step"><div class="no">STEP 1</div><div class="s">辨識</div></div><div class="arrow">›</div>
+      <div class="step"><div class="no">STEP 2</div><div class="s">介入</div></div><div class="arrow">›</div>
+      <div class="step" style="background:var(--grad);color:#fff"><div class="no" style="color:#fff">STEP 3</div><div class="s">替代學習</div></div><div class="arrow">›</div>
+      <div class="step"><div class="no">STEP 4</div><div class="s">轉介</div></div><div class="arrow">›</div>
+      <div class="step"><div class="no">STEP 5</div><div class="s">追蹤</div></div>
+    </div>
+    <div class="callout" style="margin-top:28px;font-size:40px">期待建立<span class="g">可快速啟動</span>的替代學習資源，簡化申請與媒合流程，提供課程與經費支持。</div>
+  </div>
+  <div class="foot"><span>輔導工作入校諮詢</span><span><b>03</b> / 08</span></div>
+</section>
+
+<!-- 7 宣言：6 年 -->
+<section class="slide">
+  <div class="pad" style="flex-direction:row;align-items:center;gap:70px">
+    <div class="anim" style="text-align:center">
+      <div class="bignum g">6</div>
+      <div style="font-size:60px;font-weight:900;margin-top:20px">年以上</div>
+    </div>
+    <div class="anim">
+      <div class="tag"><i></i>04　專業督導</div>
+      <div style="font-size:92px;font-weight:900;line-height:1.25;margin-top:34px">年資超過 6 年的專輔，<br>仍可能需要<span class="g">自行尋找</span><br>團體督導。</div>
+      <div style="font-size:40px;color:var(--muted);margin-top:30px;font-weight:600">專輔工作量與個案複雜度增加，複雜個案缺乏深入討論支持。</div>
+    </div>
+  </div>
+  <div class="foot"><span>輔導工作入校諮詢</span><span><b>04</b> / 08</span></div>
+</section>
+
+<!-- 8 專業督導 -->
+<section class="slide">
+  <div class="pad">
+    <div class="tag"><i></i>04　現場處境與教育局支援</div>
+    <h2 class="title">專業<span class="g">督導</span></h2>
+    <div class="cards anim" style="grid-template-columns:1fr 1fr 1fr;margin:auto 0">
+      <div class="card want"><h3><span class="ico">1</span>不分年資</h3><p>提供<b>團體督導</b></p></div>
+      <div class="card want"><h3><span class="ico">2</span>定期・個案導向</h3><p>建立<b>個案導向督導</b>與<b>保密討論</b>機制</p></div>
+      <div class="card want"><h3><span class="ico">3</span>穩定・可近用</h3><p>讓督導支持更穩定、可近用，並<b>回應複雜實務</b></p></div>
+    </div>
+  </div>
+  <div class="foot"><span>輔導工作入校諮詢</span><span><b>04</b> / 08</span></div>
+</section>
+
+<!-- 9 教師與家長諮商 -->
+<section class="slide">
+  <div class="pad">
+    <div class="tag"><i></i>05　支持需求</div>
+    <h2 class="title">教師與家長<span class="g">諮商</span></h2>
+    <div class="row" style="margin-top:44px">
+      <div class="col anim">
+        <div class="card now"><h3><span class="ico">!</span>學校端目前狀況</h3>
+          <p>教師及家長議題涉及<b>成人心理、親職與家庭系統</b>；輔導教師承擔時容易遇到<b>角色界線與專業定位</b>問題。</p></div>
+        <div class="card want"><h3><span class="ico">→</span>期待</h3>
+          <p>建立清楚的專業分工、轉介流程與<b>成人／家庭／親職諮商</b>專業人力。</p></div>
+      </div>
+      <div class="col anim" style="flex:.8;justify-content:center;align-items:center">
+        <div style="display:flex;align-items:center;gap:26px">
+          <div class="step" style="flex:none;width:320px"><div class="s" style="white-space:nowrap">學校輔導</div></div>
+          <div style="font-size:90px;font-weight:900" class="g">⇄</div>
+          <div class="step" style="flex:none;width:320px"><div class="s" style="white-space:nowrap">專業諮商</div></div>
+        </div>
+        <div style="font-size:56px;font-weight:900;margin-top:40px;text-align:center">共同評估・<span class="g">雙向轉介</span></div>
+        <div style="font-size:36px;color:var(--muted);margin-top:16px;font-weight:600">建立清楚分工與回饋</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>輔導工作入校諮詢</span><span><b>05</b> / 08</span></div>
+</section>
+
+<!-- 10 幼兒園輔導 -->
+<section class="slide">
+  <div class="pad">
+    <div class="tag"><i></i>06　支持需求</div>
+    <h2 class="title">幼兒園<span class="g">輔導</span></h2>
+    <div class="callout anim" style="margin-top:auto;font-size:64px;border-left-color:var(--rose)"><div>服務對象年齡<span class="g">擴大</span></div></div>
+    <div class="cards anim" style="grid-template-columns:1fr 1fr;margin:40px 0 auto">
+      <div class="card now"><h3><span class="ico">!</span>學校端目前狀況</h3>
+        <p><b>幼兒發展、行為觀察與親職合作</b>的實務訓練及人力仍有限。</p></div>
+      <div class="card want"><h3><span class="ico">→</span>期待</h3>
+        <p>增加<b>幼兒輔導培訓與諮詢支持</b>，並評估<b>專責或適切人力配置</b>。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>輔導工作入校諮詢</span><span><b>06</b> / 08</span></div>
+</section>
+
+<!-- 11 輔導策略精進 -->
+<section class="slide">
+  <div class="pad">
+    <div class="tag"><i></i>07　支持需求</div>
+    <h2 class="title">輔導策略<span class="g">精進</span></h2>
+    <div class="chips anim" style="margin-top:40px">
+      <div class="chip"><b></b>家庭脆弱</div><div class="chip"><b></b>高風險</div>
+      <div class="chip"><b></b>疏忽照顧</div><div class="chip"><b></b>特殊教育需求</div>
+    </div>
+    <div class="cards anim" style="grid-template-columns:1fr 1fr;margin-top:auto">
+      <div class="card now"><h3><span class="ico">!</span>學校端目前狀況</h3>
+        <p>第一線需整合<b>兒童發展、特教、行為處遇與個別化支持</b>能力。</p></div>
+      <div class="card want"><h3><span class="ico">→</span>希望支援</h3>
+        <p>提供<b>特教知能、行為支持及高風險個案處遇</b>的持續培訓與專業諮詢。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>輔導工作入校諮詢</span><span><b>07</b> / 08</span></div>
+</section>
+
+<!-- 12 治療取向實務訓練 -->
+<section class="slide">
+  <div class="pad">
+    <div class="tag"><i></i>08　支持需求</div>
+    <h2 class="title">治療取向<span class="g">實務訓練</span></h2>
+    <div class="cards anim" style="grid-template-columns:repeat(4,1fr);margin-top:40px">
+      <div class="card" style="text-align:center"><div style="font-size:50px;font-weight:900" class="g">家族治療</div></div>
+      <div class="card" style="text-align:center"><div style="font-size:50px;font-weight:900" class="g">遊戲治療</div></div>
+      <div class="card" style="text-align:center"><div style="font-size:50px;font-weight:900" class="g">藝術治療</div></div>
+      <div class="card" style="text-align:center"><div style="font-size:50px;font-weight:900" class="g">表達性媒材</div></div>
+    </div>
+    <div class="cards anim" style="grid-template-columns:1fr 1fr;margin-top:34px">
+      <div class="card now"><h3><span class="ico">!</span>學校端目前狀況</h3>
+        <p>需要將理論轉化為<b>可操作的個案工作方法</b>，現有研習仍需要更多實務演練。</p></div>
+      <div class="card want"><h3><span class="ico">→</span>期待資源</h3>
+        <p>提供家族、遊戲、藝術治療與表達性媒材等<b>實作型研習、督導與免費工作坊</b>。</p></div>
+    </div>
+    <div class="flow anim" style="margin-top:34px">
+      <div class="step"><div class="s" style="font-size:38px">多元方法研習與演練</div></div><div class="arrow">›</div>
+      <div class="step"><div class="s" style="font-size:38px">結合督導回饋</div></div><div class="arrow">›</div>
+      <div class="step" style="background:var(--grad);color:#fff"><div class="s" style="font-size:38px">免費工作坊持續精進</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>輔導工作入校諮詢</span><span><b>08</b> / 08</span></div>
+</section>
+
+<!-- 13 宣言：從現場到流程 -->
+<section class="slide">
+  <div class="grid-bg"></div>
+  <div class="pad statement">
+    <div class="anim">
+      <div class="tag"><i></i>從處境到流程</div>
+      <div class="q" style="margin-top:40px">每一個需求，<br>都需要<span class="g">接得住</span>的下一步。</div>
+      <div class="sub">家庭系統・偏差行為・拒學替代學習　三條學校端實務流程</div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 家庭系統介入與支持流程 -->
+<section class="slide">
+  <div class="pad">
+    <div class="tag"><i></i>學校端實務流程</div>
+    <h2 class="title">家庭系統介入與<span class="g">支持流程</span></h2>
+    <div class="flow anim" style="margin-top:auto">
+      <div class="step"><div class="no">學校端</div><div class="s">需求辨識</div><div class="d">資源清單</div></div><div class="arrow">›</div>
+      <div class="step"><div class="no">學校端</div><div class="s">家庭溝通</div><div class="d">轉介窗口</div></div><div class="arrow">›</div>
+      <div class="step"><div class="no">學校端</div><div class="s">校內協作</div><div class="d">跨單位協調</div></div><div class="arrow">›</div>
+      <div class="step"><div class="no">學校端</div><div class="s">外部資源連結</div><div class="d">媒合支持</div></div><div class="arrow">›</div>
+      <div class="step"><div class="no">學校端</div><div class="s">追蹤評估</div><div class="d">後續支持</div></div>
+    </div>
+    <div class="callout anim" style="margin:44px 0 auto;font-size:40px">期待資源：<span class="g">資源清單・轉介窗口・跨單位協調・後續追蹤支持</span></div>
+  </div>
+  <div class="foot"><span>輔導工作入校諮詢</span><span><b>葫蘆國小</b></span></div>
+</section>
+
+<!-- 15 兒童偏差行為資源銜接 -->
+<section class="slide">
+  <div class="pad">
+    <div class="tag"><i></i>現場困境與支援方向</div>
+    <h2 class="title">兒童偏差行為<span class="g">資源銜接</span></h2>
+    <div class="row anim" style="margin-top:auto;flex:none;align-items:center">
+      <div class="card now" style="flex:1"><h3><span class="ico">!</span>學校端目前狀況</h3>
+        <ul><li>年齡與服務資格落差</li><li>國小階段資源不足</li></ul></div>
+      <div style="font-size:120px;font-weight:900" class="g">→</div>
+      <div class="card want" style="flex:1.2"><h3><span class="ico">→</span>支援方向</h3>
+        <ul><li>適齡服務資源</li><li>跨單位轉介</li><li>行為支持專業諮詢</li></ul></div>
+    </div>
+    <div class="callout anim" style="margin:44px 0 auto">以<span class="g">共同評估</span>串起教育與社福資源</div>
+  </div>
+  <div class="foot"><span>輔導工作入校諮詢</span><span><b>葫蘆國小</b></span></div>
+</section>
+
+<!-- 16 拒學替代性學習資源整合 -->
+<section class="slide">
+  <div class="pad">
+    <div class="tag"><i></i>現場需求與支援方向</div>
+    <h2 class="title">拒學替代性學習<span class="g">資源整合</span></h2>
+    <div class="row anim" style="margin-top:50px;align-items:center;gap:30px">
+      <div style="flex:1;display:flex;flex-direction:column;gap:24px">
+        <div class="card"><h3 style="color:var(--teal)">學校端調整</h3><p>校內彈性課程</p></div>
+        <div class="card"><h3 style="color:var(--blue)">資源媒合・經費・流程</h3><p>教育局</p></div>
+      </div>
+      <div style="width:440px;height:440px;border-radius:50%;background:var(--grad);display:grid;place-items:center;text-align:center;color:#fff;box-shadow:var(--shadow);flex:none">
+        <div style="font-size:52px;font-weight:900;line-height:1.3">葫蘆國小<br>學生需求</div></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:24px">
+        <div class="card"><h3 style="color:var(--violet)">外部專業</h3><p>課程與講師</p></div>
+        <div class="card"><h3 style="color:var(--orange)">社福與社區資源</h3><p>陪伴與家庭支持</p></div>
+      </div>
+    </div>
+    <div class="callout anim" style="margin-top:40px;font-size:40px">資源媒合、經費與流程支持</div>
+  </div>
+  <div class="foot"><span>輔導工作入校諮詢</span><span><b>葫蘆國小</b></span></div>
+</section>
+
+<!-- 17 結語 -->
+<section class="slide">
+  <div class="grid-bg"></div>
+  <div class="pad statement">
+    <div class="anim">
+      <div class="tag"><i></i>從葫蘆國小現場出發</div>
+      <div class="q" style="font-size:104px;margin-top:40px">期待建立<span class="g">更即時、更完整、<br>更能回應孩子需求</span>的支持系統。</div>
+      <div style="margin-top:60px">
+        <span class="pill">⚡ 即時資源連結</span><span class="pill">🤝 穩定專業督導</span><span class="pill">🌱 彈性學習與人力支持</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>臺北市士林區葫蘆國民小學</span><span>報告人 <b>楊琇絜</b></span></div>
+</section>
+
+</div>
+<div id="bar"></div>
+<div id="hint">← → 換頁　F 全螢幕</div>
+<script>
+const S=[...document.querySelectorAll('.slide')],stage=document.getElementById('stage'),bar=document.getElementById('bar');
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('prev',j<i)});
+  bar.style.width=((i+1)/S.length*100)+'%';history.replaceState(null,'','#'+(i+1))}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key))go(i+1);
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key))go(i-1);else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);
+addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1));x0=null});
+addEventListener('click',e=>{if(e.target.closest('a'))return;go(i+(e.clientX>innerWidth/2?1:-1))});
+fit();go(i);
+</script>
+</body>
+</html>
